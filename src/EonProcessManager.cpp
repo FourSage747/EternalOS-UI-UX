@@ -115,6 +115,7 @@ void EonProcessManager::startEon()
     QProcessEnvironment environment =
         QProcessEnvironment::systemEnvironment();
 
+    environment.remove("QT_QPA_PLATFORM");
     environment.insert("WAYLAND_DISPLAY", m_compositor->socketName());
 
     m_process.setProcessEnvironment(environment);
